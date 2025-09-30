@@ -9,8 +9,11 @@ response = client.chat.completions.create(
     model="gpt-3.5-turbo",
     stream=True,
     messages=[
+        {"role": "system","content": "Você é um assistente de vendas de carros"},
         {"role": "user","content": "Me fale sobre o etios sedan 2016"},
              ],
+    temperature=0.2,
+    max_tokens=150,
 )
 
 for chunk in response:
